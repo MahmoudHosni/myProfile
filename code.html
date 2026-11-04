@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahmoud Hosni Mohamed — Mobile Team Leader & Principal Mobile Engineer</title>
+  <meta name="description" content="Mobile Team Leader with 16+ years building national-scale Android and Flutter systems, offline-first architectures, and Quranic platforms serving millions." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-ar: 'Amiri', serif;
+
+      /* Palette: Obsidian & Luminescent Emerald / Mint + Gold */
+      --bg: #0A0D10;
+      --bg-elevated: #11161B;
+      --bg-card: rgba(19, 25, 32, 0.75);
+      --bg-card-hover: rgba(26, 35, 45, 0.9);
+      --text: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #00E599;
+      --accent-hover: #38EFAC;
+      --accent-dim: rgba(0, 229, 153, 0.12);
+      --accent-glow: rgba(0, 229, 153, 0.28);
+      --accent-secondary: #38BDF8;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --border-accent: rgba(0, 229, 153, 0.35);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --container: 1200px;
+      --transition: 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #F8FAFC;
+      --bg-elevated: #FFFFFF;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --bg-card-hover: #FFFFFF;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --accent: #059669;
+      --accent-hover: #10B981;
+      --accent-dim: rgba(5, 150, 105, 0.08);
+      --accent-glow: rgba(5, 150, 105, 0.2);
+      --accent-secondary: #0284C7;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --border-accent: rgba(5, 150, 105, 0.4);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Ambient noise & grid */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(to right, var(--border) 1px, transparent 1px),
+                        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+      background-size: 54px 54px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: radial-gradient(circle at 50% 30%, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 30%, black 30%, transparent 80%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* Top progress */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      z-index: 2000;
+      transition: width 0.1s linear;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(10, 13, 16, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+    [data-theme="light"] .header {
+      background: rgba(248, 250, 252, 0.82);
+    }
+    .header.scrolled {
+      background: rgba(10, 13, 16, 0.92);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    [data-theme="light"] .header.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0A0D10;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .nav a:hover, .nav a.active {
+      color: var(--text);
+    }
+    .nav a.active {
+      color: var(--accent);
+    }
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      opacity: 0.8;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+      background: var(--bg-card);
+    }
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: rotate(15deg);
+    }
+    .icon-sun { display: block; }
+    .icon-moon { display: none; }
+    [data-theme="light"] .icon-sun { display: none; }
+    [data-theme="light"] .icon-moon { display: block; }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #06110D !important;
+      font-weight: 600;
+      padding: 0.6rem 1.25rem;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      box-shadow: 0 0 20px var(--accent-glow);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(0, 229, 153, 0.45);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: var(--radius-full);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #05140F;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0, 229, 153, 0.45);
+      color: #000;
+    }
+    .btn-ghost {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+    }
+    .btn-lg {
+      padding: 1rem 2rem;
+      font-size: 1rem;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      min-height: 96vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      padding-top: 100px;
+      padding-bottom: 50px;
+      overflow: hidden;
+    }
+
+    .hero-glow-1 {
+      position: absolute;
+      top: 15%;
+      left: 45%;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(0, 229, 153, 0.12) 0%, transparent 65%);
+      pointer-events: none;
+      filter: blur(40px);
+      animation: pulse-glow 9s infinite alternate ease-in-out;
+    }
+
+    .hero-glow-2 {
+      position: absolute;
+      top: 35%;
+      right: 5%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      filter: blur(50px);
+    }
+
+    @keyframes pulse-glow {
+      0% { transform: scale(1) translate(0, 0); opacity: 0.6; }
+      100% { transform: scale(1.15) translate(-30px, 20px); opacity: 0.9; }
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      align-items: center;
+      gap: 3.5rem;
+    }
+
+    .hero-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 1.6rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      position: relative;
+    }
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @keyframes ping {
+      0% { transform: scale(0.9); opacity: 1; }
+      80%, 100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5.8vw, 5.2rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      margin-bottom: 1.25rem;
+    }
+    .hero-title .text-gradient {
+      background: linear-gradient(135deg, #FFFFFF 20%, var(--accent) 70%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    [data-theme="light"] .hero-title .text-gradient {
+      background: linear-gradient(135deg, #0F172A 20%, #059669 70%, #0284C7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-name-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.2rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .hero-arabic {
+      font-family: var(--font-ar);
+      font-size: 1.35rem;
+      color: var(--accent);
+      direction: rtl;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 38rem;
+      line-height: 1.7;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.8rem;
+    }
+    .hero-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .hero-pill svg {
+      color: var(--accent);
+    }
+
+    /* Hero interactive card showcase */
+    .hero-visual-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      position: relative;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .hero-visual-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(0, 229, 153, 0.4), transparent 50%, rgba(56, 189, 248, 0.2));
+      z-index: -1;
+      opacity: 0.6;
+    }
+
+    .spec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.2rem;
+      margin-bottom: 1.6rem;
+    }
+    .spec-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-accent);
+    }
+
+    .spec-item {
+      margin-bottom: 1.4rem;
+    }
+    .spec-item:last-child {
+      margin-bottom: 0;
+    }
+    .spec-label {
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+    .spec-val {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .spec-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Live Stat Bar inside hero */
+    .hero-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.6rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+    .h-stat {
+      text-align: center;
+      padding: 0.8rem 0.4rem;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    .h-stat-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      line-height: 1.1;
+    }
+    .h-stat-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-top: 0.25rem;
+      display: block;
+    }
+
+    /* INFINITE MARQUEE */
+    .marquee-container {
+      width: 100%;
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 1.1rem 0;
+      position: relative;
+    }
+    .marquee-container::before, .marquee-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 120px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .marquee-container::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--bg-elevated), transparent);
+    }
+    .marquee-container::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--bg-elevated), transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: scroll-marquee 32s linear infinite;
+    }
+    .marquee-track span {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding: 0 1.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+    .marquee-track span::after {
+      content: "✦";
+      color: var(--accent);
+      font-size: 0.7rem;
+    }
+    @keyframes scroll-marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* SECTION COMMON */
+    section {
+      padding: 6.5rem 0;
+      position: relative;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .section-sub {
+      color: var(--text-secondary);
+      font-size: 1.08rem;
+      max-width: 36rem;
+      line-height: 1.65;
+    }
+    .section-head {
+      margin-bottom: 3.5rem;
+    }
+
+    /* METRICS BAR */
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .metric-card {
+      border-left: 2px solid var(--border);
+      padding-left: 1.5rem;
+      transition: border-color var(--transition);
+    }
+    .metric-card:hover {
+      border-color: var(--accent);
+    }
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 3.6vw, 3.2rem);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .metric-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .metric-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* CASE STUDIES SECTION */
+    .case-card {
+      display: grid;
+      grid-template-columns: 0.95fr 1.2fr;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+      transition: all var(--transition);
+      backdrop-filter: blur(10px);
+    }
+    .case-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 229, 153, 0.1);
+    }
+
+    .case-art-panel {
+      position: relative;
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem;
+      overflow: hidden;
+    }
+    .case-art-quran {
+      background: linear-gradient(135deg, #093427 0%, #061A19 55%, #0B1116 100%);
+    }
+    .case-art-nusuk {
+      background: linear-gradient(135deg, #1B3547 0%, #0A1B28 55%, #071017 100%);
+    }
+    .case-art-hadith {
+      background: linear-gradient(135deg, #372A1B 0%, #20170F 55%, #0B0E11 100%);
+    }
+    .case-art-flutter {
+      background: linear-gradient(135deg, #0B3954 0%, #042A2B 55%, #09131C 100%);
+    }
+
+    .case-art-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .case-badge-index {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-full);
+      padding: 0.35rem 0.85rem;
+      align-self: flex-start;
+      backdrop-filter: blur(6px);
+    }
+
+    .case-geometric-art {
+      position: absolute;
+      right: -20px;
+      bottom: -30px;
+      width: 240px;
+      height: 240px;
+      opacity: 0.3;
+      transform: rotate(45deg);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      transition: transform 0.6s ease;
+    }
+    .case-geometric-art::before {
+      content: "";
+      position: absolute;
+      inset: 24px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.5);
+    }
+    .case-card:hover .case-geometric-art {
+      transform: rotate(65deg) scale(1.08);
+      opacity: 0.5;
+    }
+
+    .case-art-footer-tag {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      background: rgba(0,0,0,0.3);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-sm);
+      align-self: flex-start;
+      backdrop-filter: blur(8px);
+    }
+
+    .case-content-panel {
+      padding: 2.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .case-header-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .case-client-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .case-scale-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+    }
+
+    .case-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.8rem;
+    }
+    .case-title-ar {
+      font-family: var(--font-ar);
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .case-summary {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      margin-bottom: 1.4rem;
+    }
+
+    .case-feature-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      margin-bottom: 1.8rem;
+    }
+    .case-feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .case-feature-item svg {
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .case-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .case-stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .case-stack-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-full);
+    }
+
+    .case-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      transition: gap var(--transition);
+    }
+    .case-link-btn:hover {
+      gap: 0.7rem;
+    }
+
+    /* ALL PROJECTS ARCHIVE - SLEEK INTERACTIVE TABLE */
+    .archive-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+    .archive-header {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .archive-header th {
+      padding: 1.1rem 1.4rem;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+    .archive-row {
+      transition: all var(--transition);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .archive-row:last-child {
+      border-bottom: none;
+    }
+    .archive-row:hover {
+      background: var(--accent-dim);
+    }
+    .archive-row td {
+      padding: 1.15rem 1.4rem;
+      font-size: 0.92rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .archive-row:last-child td {
+      border-bottom: none;
+    }
+    .archive-name {
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .archive-desc {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+    .archive-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+    .archive-link-icon {
+      color: var(--accent);
+      opacity: 0.5;
+      transition: all var(--transition);
+    }
+    .archive-row:hover .archive-link-icon {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+
+    /* SKILLS & ARCHITECTURE TOOLBOX */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.8rem;
+    }
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+    .skill-icon-bar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-bottom: 1.3rem;
+    }
+    .skill-group-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+    .skill-group-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.4rem;
+      line-height: 1.5;
+    }
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .skill-chip {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+    .skill-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+      transform: translateY(-2px);
+    }
+
+    /* SERVICES / LEADERSHIP PACKAGES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem 1.8rem;
+      position: relative;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .service-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .service-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .service-text {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ABOUT & TIMELINE */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1.05fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-narrative p {
+      font-size: 1.06rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 1.4rem;
+    }
+    .about-narrative strong {
+      color: var(--text);
+    }
+
+    .leadership-focus-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+    .leadership-focus-box h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+    .leadership-focus-box p {
+      font-size: 0.88rem !important;
+      color: var(--text-secondary) !important;
+      margin-bottom: 0 !important;
+    }
+
+    .timeline-wrap {
+      position: relative;
+      padding-left: 1.8rem;
+      border-left: 1px solid var(--border-strong);
+    }
+    .timeline-node {
+      position: relative;
+      margin-bottom: 2.2rem;
+    }
+    .timeline-node:last-child {
+      margin-bottom: 0;
+    }
+    .timeline-node::before {
+      content: "";
+      position: absolute;
+      left: calc(-1.8rem - 6px);
+      top: 5px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .timeline-period {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .timeline-role {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .timeline-org {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+    .timeline-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* CONTACT SECTION */
+    .contact-card-box {
+      background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 4.5rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+    }
+    .contact-card-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .contact-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.8vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.2rem;
+    }
+    .contact-desc {
+      color: var(--text-secondary);
+      max-width: 32rem;
+      margin: 0 auto 2.6rem;
+      font-size: 1.05rem;
+    }
+
+    .contact-action-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3.2rem;
+    }
+
+    .contact-form {
+      max-width: 36rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: left;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color var(--transition);
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 15px var(--accent-dim);
+    }
+    .contact-form button {
+      align-self: center;
+      margin-top: 0.5rem;
+    }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 2.2rem 0;
+      background: var(--bg);
+    }
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .case-card {
+        grid-template-columns: 1fr;
+      }
+      .case-art-panel {
+        min-height: 240px;
+      }
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
+      .metrics-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .metrics-bar { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .archive-header { display: none; }
+      .archive-row td { display: block; padding: 0.75rem 1rem; }
+      .contact-card-box { padding: 3rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <div class="bg-grid"></div>
+
+  <!-- NAVIGATION -->
+  <header class="header" id="navbar">
+    <div class="container header-inner">
+      <a href="#top" class="logo">
+        <span class="logo-badge">M</span>
+        <span>Mahmoud Hosni</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#work"><span class="nav-num">01</span>Case Studies</a>
+        <a href="#projects"><span class="nav-num">02</span>Archive</a>
+        <a href="#skills"><span class="nav-num">03</span>Toolbox</a>
+        <a href="#about"><span class="nav-num">04</span>Leadership</a>
+        <a href="#contact" class="nav-cta">Get in Touch</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-btn" aria-label="Toggle dark/light theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="hero">
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+
+    <div class="container hero-layout">
+      <div class="hero-text-content">
+        <div class="hero-status-pill">
+          <span class="status-dot"></span>
+          <span>Available for Strategic Mobile Leadership &amp; High-Impact Builds</span>
+        </div>
+
+        <h1 class="hero-title">
+          Engineering systems for <br />
+          <span class="text-gradient">Millions at Scale.</span>
+        </h1>
+
+        <div class="hero-name-row">
+          <span>Mahmoud Hosni Mohamed</span>
+          <span class="hero-arabic">محمود حسني محمد</span>
+        </div>
+
+        <p class="hero-desc">
+          Mobile Team Leader &amp; Principal Android / Flutter Architect with 16+ years of production experience.
+          Pioneering mission-critical pilgrimage platforms, certified Quranic knowledge engines, and fault-tolerant offline-first mobile apps.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">
+            Explore Case Studies
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost">
+            Initiate Conversation
+          </a>
+        </div>
+
+        <div class="hero-pills">
+          <div class="hero-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Native Android (Kotlin/Java)</span>
+          </div>
+          <div class="hero-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Cross-Platform Flutter</span>
+          </div>
+          <div class="hero-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Clean Architecture &amp; Modularization</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right interactive architecture showcase -->
+      <div class="hero-visual-card">
+        <div class="spec-header">
+          <span class="spec-badge">MOBILE ARCHITECT SPEC</span>
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">ACTIVE STATUS</span>
+        </div>
+
+        <div class="spec-item">
+          <div class="spec-label">Current Role</div>
+          <div class="spec-val">Mobile Team Leader</div>
+          <div class="spec-sub">Arabia IT (2018 — Present)</div>
+        </div>
+
+        <div class="spec-item">
+          <div class="spec-label">Core Specialization</div>
+          <div class="spec-val">High-Concurrency &amp; Offline Engines</div>
+          <div class="spec-sub">Arabic Typo-Tolerant Search, Audio Pipelines, Large SQLite DBs</div>
+        </div>
+
+        <div class="spec-item">
+          <div class="spec-label">Academic Foundations</div>
+          <div class="spec-val">AI/ML Diploma (2023) · ITI (2010)</div>
+          <div class="spec-sub">B.Sc Computer Science (2007)</div>
+        </div>
+
+        <div class="hero-stat-grid">
+          <div class="h-stat">
+            <span class="h-stat-num">16+</span>
+            <span class="h-stat-lbl">Years Hands-on</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-stat-num">20+</span>
+            <span class="h-stat-lbl">Shipped Apps</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-stat-num">10M+</span>
+            <span class="h-stat-lbl">Active Reach</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-container" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Android Native</span>
+      <span>Kotlin Coroutines</span>
+      <span>Jetpack Compose</span>
+      <span>Flutter &amp; Dart</span>
+      <span>Clean Architecture</span>
+      <span>Offline-First Systems</span>
+      <span>Ministry-Scale Reliability</span>
+      <span>Arabic Full-Text Search</span>
+      <span>CI/CD Automation</span>
+      <span>Android Native</span>
+      <span>Kotlin Coroutines</span>
+      <span>Jetpack Compose</span>
+      <span>Flutter &amp; Dart</span>
+      <span>Clean Architecture</span>
+      <span>Offline-First Systems</span>
+      <span>Ministry-Scale Reliability</span>
+      <span>Arabic Full-Text Search</span>
+      <span>CI/CD Automation</span>
+    </div>
+  </div>
+
+  <!-- IMPACT METRICS -->
+  <section class="container" style="padding-top: 4.5rem; padding-bottom: 2rem;">
+    <div class="metrics-bar">
+      <div class="metric-card">
+        <div class="metric-val">16+</div>
+        <div class="metric-title">Years Experience</div>
+        <div class="metric-desc">From early Android 2.x to modern declarative Compose &amp; Flutter</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">20+</div>
+        <div class="metric-title">Commercial Products</div>
+        <div class="metric-desc">Designed, architected, and deployed to Google Play &amp; App Store</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">1M+</div>
+        <div class="metric-title">Downloads Per Anchor App</div>
+        <div class="metric-desc">Flagship Quran and Hadith engines with 4.8+ user satisfaction</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">99.9%</div>
+        <div class="metric-title">Peak-Load Reliability</div>
+        <div class="metric-desc">Validated on national-scale pilgrimage applications in KSA</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES (SELECTED WORK) -->
+  <section id="work">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span>Selected Work</span>
+        </div>
+        <h2 class="section-title">Flagship Mobile Architectures</h2>
+        <p class="section-sub">A curated selection of large-scale, content-dense systems built with focus on fault tolerance, high-performance rendering, and seamless user experiences.</p>
+      </div>
+
+      <!-- Case 1: Great Quran -->
+      <article class="case-card">
+        <div class="case-art-panel case-art-quran">
+          <span class="case-badge-index">01 / ARABIA IT</span>
+          <div class="case-geometric-art"></div>
+          <div class="case-art-footer-tag">1,000,000+ Active Installs · Top Rated</div>
+        </div>
+
+        <div class="case-content-panel">
+          <div>
+            <div class="case-header-meta">
+              <span class="case-client-tag">Flagship Product</span>
+              <span class="case-scale-tag">1M+ Google Play</span>
+            </div>
+            <h3 class="case-title">
+              Great Quran
+              <span class="case-title-ar">القرآن العظيم</span>
+            </h3>
+            <p class="case-summary">
+              One of the most exhaustive Quranic digital engines in existence. Engineered with zero-compromise rendering fidelity, certified Mushaf vector layers, and scholarly research utilities.
+            </p>
+            <div class="case-feature-list">
+              <div class="case-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>King Fahd Complex &amp; Al-Azhar approved vector page rendering</span>
+              </div>
+              <div class="case-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Proprietary Arabic typo-tolerant lexical search engine with instant indexing</span>
+              </div>
+              <div class="case-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Multi-tier offline audio engine handling 50+ reciters and offline caching</span>
+              </div>
+              <div class="case-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Hierarchical knowledge tree (الشجرة القرآنية) indexing 1,100+ themes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-footer">
+            <div class="case-stack-pills">
+              <span class="case-stack-pill">Native Android</span>
+              <span class="case-stack-pill">Kotlin/Java</span>
+              <span class="case-stack-pill">Custom Audio Pipeline</span>
+              <span class="case-stack-pill">Offline-First SQLite</span>
+            </div>
+            <a href="https://play.google.com/store/apps/details?id=com.arabiait.quran.v2" target="_blank" rel="noopener" class="case-link-btn">
+              Google Play Link
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case 2: Nusuk Platform -->
+      <article class="case-card">
+        <div class="case-art-panel case-art-nusuk">
+          <span class="case-badge-index">02 / GOVERNMENT SCALE</span>
+          <div class="case-geometric-art"></div>
+          <div class="case-art-footer-tag">Official Ministry of Hajj &amp; Umrah</div>
+        </div>
+
+        <div class="case-content-panel">
+          <div>
+            <div class="case-header-meta">
+              <span class="case-client-tag">National Infrastructure</span>
+              <span class="case-scale-tag">High Concurrency</span>
+            </div>
+            <h3 class="case-title">
+              Nusuk Platform
+              <span class="case-title-ar">منصة نسك</span>
+            </h3>
+            <p class="case-summary">
+              Official gateway for millions of international pilgrims arriving in the Kingdom of Saudi Arabia. Architected to withstand massive peak concurrency loads during pilgrimage seasons.
+            </p>
+            <div class="case-feature-list">
+              <div class="case-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Built core mobile modules deployed to millions of active pilgrims worldwide</span>
+              </div>
+              <div class="case-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Integrated geolocation Qibla sensors, prayer engines, and dynamic schedules</span>
+              </div>
+              <div class="case-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Hardened fault-tolerance ensuring zero runtime crashes during critical Hajj stages</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-footer">
+            <div class="case-stack-pills">
+              <span class="case-stack-pill">Government Scale</span>
+              <span class="case-stack-pill">Mission Critical</span>
+              <span class="case-stack-pill">Sensor Pipelines</span>
+              <span class="case-stack-pill">Security &amp; Auth</span>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">Enterprise Deployment</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case 3: Nine Books of Hadith -->
+      <article class="case-card">
+        <div class="case-art-panel case-art-hadith">
+          <span class="case-badge-index">03 / CORPUS ENCYCLOPEDIA</span>
+          <div class="case-geometric-art"></div>
+          <div class="case-art-footer-tag">1M+ Installs · 62,000+ Hadith Records</div>
+        </div>
+
+        <div class="case-content-panel">
+          <div>
+            <div class="case-header-meta">
+              <span class="case-client-tag">Scholarly Repository</span>
+              <span class="case-scale-tag">1M+ Installs</span>
+            </div>
+            <h3 class="case-title">
+              Nine Books of Hadith
+              <span class="case-title-ar">جامع الكتب التسعة</span>
+            </h3>
+            <p class="case-summary">
+              An monumental classical encyclopedia bringing together all nine canonical Hadith compilations with authoritative commentaries, narrator cross-references, and sanad evaluation.
+            </p>
+            <div class="case-feature-list">
+              <div class="case-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Optimized local SQLite database with sub-50ms full-text query times across 62k+ records</span>
+              </div>
+              <div class="case-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Deep linking between narrators, narrator chains (isnad), and textual variations</span>
+              </div>
+              <div class="case-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Advanced personal research tools: notes, bookmarks, semantic tags, and exports</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-footer">
+            <div class="case-stack-pills">
+              <span class="case-stack-pill">Native Android</span>
+              <span class="case-stack-pill">Full-Text Indexing</span>
+              <span class="case-stack-pill">Complex Relational DB</span>
+            </div>
+            <a href="https://play.google.com/store/apps/details?id=com.arabiait.sunna" target="_blank" rel="noopener" class="case-link-btn">
+              Google Play Link
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case 4: Edhp Flutter Cross-Platform -->
+      <article class="case-card">
+        <div class="case-art-panel case-art-flutter">
+          <span class="case-badge-index">04 / MODERN STACK</span>
+          <div class="case-geometric-art"></div>
+          <div class="case-art-footer-tag">Android &amp; iOS Multiplatform</div>
+        </div>
+
+        <div class="case-content-panel">
+          <div>
+            <div class="case-header-meta">
+              <span class="case-client-tag">Cross-Platform Build</span>
+              <span class="case-scale-tag">Clean Architecture</span>
+            </div>
+            <h3 class="case-title">
+              Edhp Mobile Product
+            </h3>
+            <p class="case-summary">
+              Commercial end-to-end multiplatform product built with Flutter &amp; Dart. Engineered with strict domain separation, reactive state management, and unified design token integration.
+            </p>
+            <div class="case-feature-list">
+              <div class="case-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Complete single codebase delivering native 60fps performance on both iOS and Android</span>
+              </div>
+              <div class="case-feature-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Robust BLoC state architecture, dependency injection, and comprehensive test suite</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-footer">
+            <div class="case-stack-pills">
+              <span class="case-stack-pill">Flutter</span>
+              <span class="case-stack-pill">Dart</span>
+              <span class="case-stack-pill">BLoC State Machine</span>
+              <span class="case-stack-pill">iOS &amp; Android Target</span>
+            </div>
+            <a href="https://play.google.com/store/apps/details?id=com.edhp" target="_blank" rel="noopener" class="case-link-btn">
+              Google Play Link
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ARCHIVE (ALL PROJECTS) -->
+  <section id="projects" style="background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          <span>Product Index</span>
+        </div>
+        <h2 class="section-title">All Shipped Applications</h2>
+        <p class="section-sub">A verified catalog of 14+ prominent commercial mobile applications spanning utility, media, Islamic sciences, and on-demand mobility.</p>
+      </div>
+
+      <table class="archive-table">
+        <thead class="archive-header">
+          <tr>
+            <th>Application</th>
+            <th>Description &amp; Highlights</th>
+            <th>Platform</th>
+            <th style="text-align: right;">Store Release</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.arabiait.quran.v2', '_blank')">
+            <td class="archive-name">
+              <span>Great Quran (القرآن العظيم)</span>
+            </td>
+            <td class="archive-desc">Flagship certified Quran engine, 40+ tafsir books, 1,100 topic tree</td>
+            <td><span class="archive-tag">Native Android</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+          </tr>
+          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=zad.arabiait.com.zad', '_blank')">
+            <td class="archive-name">
+              <span>Zad (شرح زاد المستقنع)</span>
+            </td>
+            <td class="archive-desc">Sheikh Ibn Uthaymeen’s comprehensive Fiqh commentary &amp; lectures</td>
+            <td><span class="archive-tag">Native Android</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+          </tr>
+          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.arabiait.sunna', '_blank')">
+            <td class="archive-name">
+              <span>جامع الكتب التسعة</span>
+            </td>
+            <td class="archive-desc">Complete nine canonical books of Hadith with full narrators database</td>
+            <td><span class="archive-tag">Native Android</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+          </tr>
+          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.arabiait.baynat', '_blank')">
+            <td class="archive-name">
+              <span>Bayinat (بينات)</span>
+            </td>
+            <td class="archive-desc">Scholarly multimedia Islamic content &amp; reflection platform</td>
+            <td><span class="archive-tag">Native Android</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+          </tr>
+          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.edhp', '_blank')">
+            <td class="archive-name">
+              <span>Edhp</span>
+            </td>
+            <td class="archive-desc">Cross-platform production app built with clean architecture and BLoC</td>
+            <td><span class="archive-tag">Flutter &amp; Dart</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+          </tr>
+          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.arabiait.azkar', '_blank')">
+            <td class="archive-name">
+              <span>Azkar (الأذكار)</span>
+            </td>
+            <td class="archive-desc">Daily remembrances with custom audio alarms &amp; localized timings</td>
+            <td><span class="archive-tag">Android &amp; iOS</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+          </tr>
+          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.EaseApps.prayertimesfree', '_blank')">
+            <td class="archive-name">
+              <span>Prayer Times Free</span>
+            </td>
+            <td class="archive-desc">High precision calculation methods with custom compass Qibla compass</td>
+            <td><span class="archive-tag">Native Android</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+          </tr>
+          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.arabia_it.skina', '_blank')">
+            <td class="archive-name">
+              <span>سكينة (Sakina)</span>
+            </td>
+            <td class="archive-desc">Atmospheric audio &amp; devotional reflection suite</td>
+            <td><span class="archive-tag">Native Android</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+          </tr>
+          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.arabiait.konasha', '_blank')">
+            <td class="archive-name">
+              <span>كناشة (Konasha)</span>
+            </td>
+            <td class="archive-desc">Scholarly note-taking and citation notebook tailored for researchers</td>
+            <td><span class="archive-tag">Native Android</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+          </tr>
+          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.mh.quranrules', '_blank')">
+            <td class="archive-name">
+              <span>Quran Rules (أحكام القرآن)</span>
+            </td>
+            <td class="archive-desc">Interactive Tajweed and Quran recitation rule mentor</td>
+            <td><span class="archive-tag">Native Android</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+          </tr>
+          <tr class="archive-row">
+            <td class="archive-name">
+              <span>Khidmah Platform</span>
+            </td>
+            <td class="archive-desc">Dual driver and passenger ride-hailing on-demand application</td>
+            <td><span class="archive-tag">On-Demand Mobility</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon">·</span></td>
+          </tr>
+          <tr class="archive-row">
+            <td class="archive-name">
+              <span>Medwana</span>
+            </td>
+            <td class="archive-desc">E-commerce marketplace with real-time merchant chat engine</td>
+            <td><span class="archive-tag">Marketplace</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon">·</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SKILLS & ARCHITECTURAL TOOLBOX -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>Capabilities</span>
+        </div>
+        <h2 class="section-title">Technical Competence &amp; Tooling</h2>
+        <p class="section-sub">Sixteen years of refinement across core runtime technologies, architecture patterns, and engineering management.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon-bar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <h3 class="skill-group-title">Mobile Engineering</h3>
+          <p class="skill-group-desc">Deep mastery over the native Android runtime and modern cross-platform Flutter ecosystem.</p>
+          <div class="skill-chips">
+            <span class="skill-chip">Android Native</span>
+            <span class="skill-chip">Kotlin</span>
+            <span class="skill-chip">Java</span>
+            <span class="skill-chip">Flutter</span>
+            <span class="skill-chip">Dart</span>
+            <span class="skill-chip">Jetpack Compose</span>
+            <span class="skill-chip">Coroutines &amp; Flow</span>
+            <span class="skill-chip">Gradle Build Logic</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon-bar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <h3 class="skill-group-title">Architecture &amp; Resilience</h3>
+          <p class="skill-group-desc">Designing maintainable, testable codebases capable of evolving seamlessly over decade lifecycles.</p>
+          <div class="skill-chips">
+            <span class="skill-chip">Clean Architecture</span>
+            <span class="skill-chip">MVVM / MVI</span>
+            <span class="skill-chip">BLoC Pattern</span>
+            <span class="skill-chip">Multi-Module Gradle</span>
+            <span class="skill-chip">Offline-First Sync</span>
+            <span class="skill-chip">Dependency Injection (Hilt/Koin)</span>
+            <span class="skill-chip">CI/CD Automation</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon-bar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <h3 class="skill-group-title">Specialized Data &amp; Audio</h3>
+          <p class="skill-group-desc">Solving difficult niche technical constraints: custom vector fonts, audio streams, and huge datasets.</p>
+          <div class="skill-chips">
+            <span class="skill-chip">Arabic Typo-Tolerant Search</span>
+            <span class="skill-chip">Full-Text Search (FTS5)</span>
+            <span class="skill-chip">ExoPlayer / Media3</span>
+            <span class="skill-chip">SQLite Performance Tuning</span>
+            <span class="skill-chip">Room Persistence</span>
+            <span class="skill-chip">Memory Profiling</span>
+            <span class="skill-chip">Background Job Scheduling</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon-bar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="skill-group-title">Leadership &amp; Intelligence</h3>
+          <p class="skill-group-desc">Guiding cross-functional engineers, rigorous code reviews, mentoring, and AI integration.</p>
+          <div class="skill-chips">
+            <span class="skill-chip">Mobile Team Leadership</span>
+            <span class="skill-chip">Engineering Strategy</span>
+            <span class="skill-chip">Code Review Governance</span>
+            <span class="skill-chip">Technical Mentorship</span>
+            <span class="skill-chip">AI &amp; Machine Learning (Amit 2023)</span>
+            <span class="skill-chip">Agile Sprint Delivery</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW I WORK / SERVICES -->
+  <section style="background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Engagement</span>
+        </div>
+        <h2 class="section-title">Value Delivered &amp; Engagement Modes</h2>
+        <p class="section-sub">Whether augmenting an existing team as a technical lead or taking an ambitious mobile product from wireframe to store deployment.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div>
+            <span class="service-num">01 / END-TO-END</span>
+            <h3 class="service-title">Full Product Builds</h3>
+            <p class="service-text">Complete lifecycle execution for Android &amp; Flutter products. From architectural design to store certification and CI/CD pipelines.</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <span class="service-num">02 / LEADERSHIP</span>
+            <h3 class="service-title">Team Leadership</h3>
+            <p class="service-text">Mentoring mid &amp; senior developers, standardizing code quality, implementing modular design patterns, and unblocking delivery bottlenecks.</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <span class="service-num">03 / SPECIALIZATION</span>
+            <h3 class="service-title">Complex Systems</h3>
+            <p class="service-text">Architecting offline-first synchronization, high-speed full-text search, audio streaming pipelines, and high-concurrency peak modules.</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <span class="service-num">04 / CONSULTANCY</span>
+            <h3 class="service-title">Code &amp; Architecture Audit</h3>
+            <p class="service-text">Deep-dive technical audits of legacy codebases, performance bottlenecks, memory leaks, and strategic roadmaps for modernizing to Compose/Flutter.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & CAREER TIMELINE -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Background</span>
+        </div>
+        <h2 class="section-title">Career Milestones &amp; Track Record</h2>
+        <p class="section-sub">A continuous 16-year commitment to craftsmanship in mobile development.</p>
+      </div>
+
+      <div class="about-layout">
+        <div class="about-narrative">
+          <p>
+            I am a <strong>Mobile Team Leader</strong> with over 16 years of dedicated experience building, scaling, and maintaining mobile software. I started developing on Android in 2010—the early days of the platform—and evolved alongside mobile technology into leading high-performing teams at <strong>Arabia IT</strong>.
+          </p>
+          <p>
+            My specialized domain is <strong>high-stakes, data-dense mobile platforms</strong>. I take pride in engineering systems that operate flawlessly in demanding environments: from religious scholarship suites requiring complex typography and rapid text searches across tens of thousands of records, to government-scale pilgrimage platforms with rigorous uptime requirements.
+          </p>
+          <p>
+            Beyond native Android and cross-platform Flutter, I continuously expand my technical horizons—graduating with an <strong>AI and Machine Learning Diploma</strong> in 2023 to bridge mobile application architectures with intelligent edge capabilities.
+          </p>
+
+          <div class="leadership-focus-box">
+            <h4>Engineering Philosophy</h4>
+            <p>Reliability is built on clean boundaries. I favor clean architecture, explicit data contracts, and uncompromising offline reliability so users get an instantaneous experience anywhere in the world.</p>
+          </div>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline-node">
+            <span class="timeline-period">2018 — Present</span>
+            <div class="timeline-role">Mobile Team Leader</div>
+            <div class="timeline-org">Arabia IT</div>
+            <div class="timeline-desc">Leading engineering teams, establishing architectural patterns for flagship apps with millions of users, and managing release velocity.</div>
+          </div>
+
+          <div class="timeline-node">
+            <span class="timeline-period">2014 — 2018</span>
+            <div class="timeline-role">Senior Android Developer</div>
+            <div class="timeline-org">Arabia IT</div>
+            <div class="timeline-desc">Spearheaded the development of the Great Quran app and Hadith encyclopedias; built custom search and offline storage architectures.</div>
+          </div>
+
+          <div class="timeline-node">
+            <span class="timeline-period">2010 — 2014</span>
+            <div class="timeline-role">Android Developer</div>
+            <div class="timeline-org">IGroup &amp; ASGATech</div>
+            <div class="timeline-desc">Built native consumer applications, multimedia utilities, and interactive educational software for international clients.</div>
+          </div>
+
+          <div class="timeline-node">
+            <span class="timeline-period">Credentials &amp; Education</span>
+            <div class="timeline-role">Academic Foundation</div>
+            <div class="timeline-org">Continuous Specialization</div>
+            <div class="timeline-desc">
+              • AI &amp; Machine Learning Diploma — Amit (2023)<br />
+              • Software Engineering Professional Diploma — ITI (2010)<br />
+              • B.Sc. in Computer Science — El-Minia University (2007)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & ENGAGEMENT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-card-box">
+        <h2 class="contact-title">Let’s build something extraordinary.</h2>
+        <p class="contact-desc">
+          Available for technical leadership roles, strategic advisory, or architecture-critical mobile builds. Based in Cairo, Egypt — open to global remote opportunities.
+        </p>
+
+        <div class="contact-action-row">
+          <a href="mailto:mh_prog2009@yahoo.com" class="btn btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            mh_prog2009@yahoo.com
+          </a>
+          <a href="https://www.linkedin.com/in/mahmoud-hosni-64a9671a/" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+            Connect on LinkedIn ↗
+          </a>
+        </div>
+
+        <form class="contact-form" id="contact-form">
+          <div class="form-grid">
+            <input type="text" name="name" placeholder="Your Name" required />
+            <input type="email" name="email" placeholder="Your Email Address" required />
+          </div>
+          <textarea name="message" placeholder="Tell me about your product, project scope, or role..." rows="4" required></textarea>
+          <button type="submit" class="btn btn-primary">
+            Send Inquiry
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        © 2026 Mahmoud Hosni Mohamed. Crafted with clean code &amp; architectural precision.
+      </div>
+      <div>
+        <a href="#top" style="color: var(--accent); font-family: var(--font-mono); font-size: 0.8rem;">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('scroll-progress').style.width = scrolled + '%';
+
+      const nav = document.getElementById('navbar');
+      if (winScroll > 30) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Theme toggle
+    const themeBtn = document.getElementById('theme-btn');
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+    });
+
+    // Form submit handler
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.name.value;
+      const email = form.email.value;
+      const msg = form.message.value;
+      const subject = encodeURIComponent(`Mobile Project Inquiry from ${name}`);
+      const body = encodeURIComponent(`${msg}\n\nFrom: ${name} (${email})`);
+      window.location.href = `mailto:mh_prog2009@yahoo.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
