@@ -1343,6 +1343,69 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .js .reveal { opacity: 1; transform: none; }
     }
+
+    /* ---- Visual polish ---- */
+    ::selection { background: var(--accent); color: #04120C; }
+    html { scrollbar-color: var(--border-strong) var(--bg); }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(600px 400px at 85% 8%, var(--accent-dim), transparent 70%),
+        radial-gradient(520px 380px at 5% 55%, rgba(56,189,248,0.07), transparent 70%);
+    }
+    .hero-title { letter-spacing: -0.03em; }
+    .text-gradient { background-size: 200% 200%; animation: shimmer 6s ease-in-out infinite; }
+    @keyframes shimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    .hero-visual-card {
+      position: relative;
+      animation: floaty 7s ease-in-out infinite;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.35), 0 0 60px var(--accent-dim);
+    }
+    .hero-visual-card::before {
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+      background: linear-gradient(135deg, var(--accent), transparent 35%, transparent 65%, var(--accent-secondary));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.7;
+    }
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .section-title { position: relative; letter-spacing: -0.025em; }
+    .section-title::after {
+      content: ""; display: block; width: 64px; height: 4px; margin-top: 0.9rem; border-radius: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+    }
+    .btn { transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary:hover { box-shadow: 0 12px 30px var(--accent-glow); }
+    .metric-card { transition: transform var(--transition), border-color var(--transition); }
+    .metric-card:hover { transform: translateY(-4px); }
+    .metric-val { background: linear-gradient(120deg, var(--accent), var(--accent-secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .skill-card, .service-card { position: relative; overflow: hidden; transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition); }
+    .skill-card::before, .service-card::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary)); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+    .skill-card:hover, .service-card:hover { transform: translateY(-5px); border-color: var(--border-accent); box-shadow: 0 20px 40px rgba(0,0,0,0.25), 0 0 30px var(--accent-dim); }
+    .skill-card:hover::before, .service-card:hover::before { transform: scaleX(1); }
+    .skill-chip { transition: all var(--transition); }
+    .skill-chip:hover { color: var(--accent); border-color: var(--border-accent); background: var(--accent-dim); transform: translateY(-1px); }
+    .timeline-node::before { box-shadow: 0 0 0 4px var(--accent-dim), 0 0 16px var(--accent-glow); }
+    .case-art-mark {
+      position: absolute; z-index: 1; left: 2rem; right: 2rem; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 0.1rem; pointer-events: none;
+    }
+    .case-art-ar {
+      font-family: var(--font-ar); font-size: clamp(3.2rem, 6vw, 5.2rem); line-height: 1.15; font-weight: 700;
+      background: linear-gradient(180deg, #FFFFFF 20%, rgba(255,255,255,0.45)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      text-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    }
+    .case-art-flutter .case-art-ar { font-family: var(--font-display); letter-spacing: -0.04em; }
+    .case-art-num { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 3.6vw, 3rem); color: var(--accent); line-height: 1.1; }
+    .case-art-cap { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+    .case-footer .case-link-btn { transition: transform var(--transition); }
+    .case-footer .case-link-btn:hover { transform: translateX(4px); }
+    .archive-row:hover td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+    @media (max-width: 768px) { .case-art-mark { left: 1.5rem; } .hero-visual-card { animation: none; } }
   </style>
 </head>
 <body>
@@ -1549,6 +1612,7 @@
         <div class="case-art-panel case-art-quran">
           <span class="case-badge-index">01 / ARABIA IT</span>
           <div class="case-geometric-art"></div>
+          <div class="case-art-mark" aria-hidden="true"><span class="case-art-ar" lang="ar">القرآن</span><span class="case-art-num">1M+</span><span class="case-art-cap">Google Play installs</span></div>
           <div class="case-art-footer-tag">1,000,000+ Active Installs · Top Rated</div>
         </div>
 
@@ -1605,6 +1669,7 @@
         <div class="case-art-panel case-art-nusuk">
           <span class="case-badge-index">02 / GOVERNMENT SCALE</span>
           <div class="case-geometric-art"></div>
+          <div class="case-art-mark" aria-hidden="true"><span class="case-art-ar" lang="ar">نسك</span><span class="case-art-num">10M+</span><span class="case-art-cap">Google Play installs</span></div>
           <div class="case-art-footer-tag">Official Ministry of Hajj &amp; Umrah</div>
         </div>
 
@@ -1654,6 +1719,7 @@
         <div class="case-art-panel case-art-hadith">
           <span class="case-badge-index">03 / CORPUS ENCYCLOPEDIA</span>
           <div class="case-geometric-art"></div>
+          <div class="case-art-mark" aria-hidden="true"><span class="case-art-ar" lang="ar">الحديث</span><span class="case-art-num">1M+</span><span class="case-art-cap">Google Play installs</span></div>
           <div class="case-art-footer-tag">1M+ Installs · 62,000+ Hadith Records</div>
         </div>
 
@@ -1705,6 +1771,7 @@
         <div class="case-art-panel case-art-flutter">
           <span class="case-badge-index">04 / MODERN STACK</span>
           <div class="case-geometric-art"></div>
+          <div class="case-art-mark" aria-hidden="true"><span class="case-art-ar">EDHP</span><span class="case-art-cap">Clean architecture</span></div>
           <div class="case-art-footer-tag">Android &amp; iOS Multiplatform</div>
         </div>
 
@@ -1840,14 +1907,6 @@
               <a href="https://play.google.com/store/apps/details?id=com.arabiait.konasha" target="_blank" rel="noopener">كناشة (Konasha)</a>
             </td>
             <td class="archive-desc">Scholarly note-taking and citation notebook tailored for researchers</td>
-            <td><span class="archive-tag">Native Android</span></td>
-            <td style="text-align: right;"><span class="archive-link-icon" aria-hidden="true">↗</span></td>
-          </tr>
-          <tr class="archive-row" data-href="https://play.google.com/store/apps/details?id=com.mh.quranrules">
-            <td class="archive-name">
-              <a href="https://play.google.com/store/apps/details?id=com.mh.quranrules" target="_blank" rel="noopener">Quran Rules (أحكام القرآن)</a>
-            </td>
-            <td class="archive-desc">Interactive Tajweed and Quran recitation rule mentor</td>
             <td><span class="archive-tag">Native Android</span></td>
             <td style="text-align: right;"><span class="archive-link-icon" aria-hidden="true">↗</span></td>
           </tr>
@@ -2202,8 +2261,9 @@
     revealTargets.forEach(el => el.classList.add('reveal'));
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { threshold: 0.08 });
+    }, { threshold: 0, rootMargin: '0px 0px -4% 0px' });
     revealTargets.forEach(el => io.observe(el));
+    setTimeout(() => revealTargets.forEach(el => el.classList.add('in')), 4000);
 
     // Form submit handler
     const form = document.getElementById('contact-form');
