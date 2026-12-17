@@ -6,6 +6,37 @@
   <title>Mahmoud Hosni Mohamed — Mobile Team Leader & Principal Mobile Engineer</title>
   <meta name="description" content="Mobile Team Leader with 16+ years building national-scale Android and Flutter systems, offline-first architectures, and Quranic platforms serving millions." />
 
+  <meta name="theme-color" content="#0A0D10" />
+  <link rel="canonical" href="https://mahmoudhosni.github.io/myProfile/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mahmoud Hosni Mohamed — Mobile Team Leader" />
+  <meta property="og:description" content="Mobile Team Leader with 16+ years building Android and Flutter apps, including Great Quran and The Nine Books Collector (1M+ downloads each)." />
+  <meta property="og:url" content="https://mahmoudhosni.github.io/myProfile/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0D10'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2300E599'%3EM%3C/text%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mahmoud Hosni Mohamed",
+    "jobTitle": "Mobile Team Leader",
+    "worksFor": { "@type": "Organization", "name": "Arabia IT" },
+    "url": "https://mahmoudhosni.github.io/myProfile/",
+    "email": "mailto:mh_prog2009@yahoo.com",
+    "sameAs": ["https://www.linkedin.com/in/mahmoud-hosni-64a9671a/"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+    "knowsAbout": ["Android", "Kotlin", "Java", "Flutter", "Dart", "iOS", "Mobile architecture"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
@@ -1263,9 +1294,59 @@
       .archive-row td { display: block; padding: 0.75rem 1rem; }
       .contact-card-box { padding: 3rem 1.5rem; }
     }
+
+    /* ---- Enhancements ---- */
+    .skip-link {
+      position: absolute; left: 1rem; top: -60px; z-index: 3000;
+      background: var(--accent); color: #04120C; font-weight: 700;
+      padding: 0.6rem 1rem; border-radius: var(--radius-sm);
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 1rem; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .nav-toggle {
+      display: none; width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--border-strong); background: var(--bg-card);
+      color: var(--text-secondary); align-items: center; justify-content: center;
+    }
+    .mobile-nav {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--bg-elevated); border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem 1.25rem; flex-direction: column; gap: 0.25rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: 0.85rem 0.25rem; font-weight: 500; color: var(--text-secondary);
+      border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem;
+    }
+    .mobile-nav a:last-child { border-bottom: none; color: var(--accent); font-weight: 600; }
+    td.archive-name { display: table-cell; vertical-align: middle; }
+    @media (max-width: 768px) { td.archive-name { display: block; } }
+    .archive-row td { vertical-align: middle; }
+    .archive-name a { color: inherit; }
+    .archive-name a:hover { color: var(--accent); }
+    .archive-desc a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .archive-soon {
+      font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent-secondary);
+      border: 1px solid var(--border); border-radius: var(--radius-full); padding: 0.1rem 0.5rem; margin-left: 0.4rem;
+    }
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+      .archive-row td { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+      .archive-row td:first-child { padding-top: 1rem; }
+      .archive-row td:last-child { padding-bottom: 1rem; text-align: left !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress"></div>
   <div class="bg-grid"></div>
 
@@ -1277,7 +1358,7 @@
         <span>Mahmoud Hosni</span>
       </a>
 
-      <nav class="nav">
+      <nav class="nav" aria-label="Primary">
         <a href="#work"><span class="nav-num">01</span>Case Studies</a>
         <a href="#projects"><span class="nav-num">02</span>Archive</a>
         <a href="#skills"><span class="nav-num">03</span>Toolbox</a>
@@ -1286,14 +1367,25 @@
       </nav>
 
       <div class="header-actions">
-        <button class="theme-toggle" id="theme-btn" aria-label="Toggle dark/light theme">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <button class="theme-toggle" id="theme-btn" aria-label="Toggle dark/light theme" title="Toggle theme">
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
           <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
       </div>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+      <a href="#work"><span class="nav-num">01</span>Case Studies</a>
+      <a href="#projects"><span class="nav-num">02</span>Archive</a>
+      <a href="#skills"><span class="nav-num">03</span>Toolbox</a>
+      <a href="#about"><span class="nav-num">04</span>Leadership</a>
+      <a href="#contact">Get in Touch</a>
+    </nav>
   </header>
 
+  <main id="main">
   <!-- HERO -->
   <section id="top" class="hero">
     <div class="hero-glow-1"></div>
@@ -1313,7 +1405,7 @@
 
         <div class="hero-name-row">
           <span>Mahmoud Hosni Mohamed</span>
-          <span class="hero-arabic">محمود حسني محمد</span>
+          <span class="hero-arabic" lang="ar">محمود حسني محمد</span>
         </div>
 
         <p class="hero-desc">
@@ -1430,7 +1522,7 @@
       <div class="metric-card">
         <div class="metric-val">1M+</div>
         <div class="metric-title">Downloads Per Anchor App</div>
-        <div class="metric-desc">Flagship Quran and Hadith engines with 4.8+ user satisfaction</div>
+        <div class="metric-desc">Flagship Quran and Hadith apps rated 4.3–4.6 on Google Play</div>
       </div>
       <div class="metric-card">
         <div class="metric-val">99.9%</div>
@@ -1468,7 +1560,7 @@
             </div>
             <h3 class="case-title">
               Great Quran
-              <span class="case-title-ar">القرآن العظيم</span>
+              <span class="case-title-ar" lang="ar">القرآن العظيم</span>
             </h3>
             <p class="case-summary">
               One of the most exhaustive Quranic digital engines in existence. Engineered with zero-compromise rendering fidelity, certified Mushaf vector layers, and scholarly research utilities.
@@ -1524,7 +1616,7 @@
             </div>
             <h3 class="case-title">
               Nusuk Platform
-              <span class="case-title-ar">منصة نسك</span>
+              <span class="case-title-ar" lang="ar">منصة نسك</span>
             </h3>
             <p class="case-summary">
               Official gateway for millions of international pilgrims arriving in the Kingdom of Saudi Arabia. Architected to withstand massive peak concurrency loads during pilgrimage seasons.
@@ -1573,7 +1665,7 @@
             </div>
             <h3 class="case-title">
               Nine Books of Hadith
-              <span class="case-title-ar">جامع الكتب التسعة</span>
+              <span class="case-title-ar" lang="ar">جامع الكتب التسعة</span>
             </h3>
             <p class="case-summary">
               An monumental classical encyclopedia bringing together all nine canonical Hadith compilations with authoritative commentaries, narrator cross-references, and sanad evaluation.
@@ -1666,7 +1758,7 @@
           <span>Product Index</span>
         </div>
         <h2 class="section-title">All Shipped Applications</h2>
-        <p class="section-sub">A verified catalog of 14+ prominent commercial mobile applications spanning utility, media, Islamic sciences, and on-demand mobility.</p>
+        <p class="section-sub">A catalog of 14+ prominent commercial mobile applications spanning utility, media, Islamic sciences, and on-demand mobility.</p>
       </div>
 
       <table class="archive-table">
@@ -1679,85 +1771,101 @@
           </tr>
         </thead>
         <tbody>
-          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.arabiait.quran.v2', '_blank')">
+          <tr class="archive-row" data-href="https://play.google.com/store/apps/details?id=com.arabiait.quran.v2">
             <td class="archive-name">
-              <span>Great Quran (القرآن العظيم)</span>
+              <a href="https://play.google.com/store/apps/details?id=com.arabiait.quran.v2" target="_blank" rel="noopener">Great Quran (القرآن العظيم)</a>
             </td>
             <td class="archive-desc">Flagship certified Quran engine, 40+ tafsir books, 1,100 topic tree</td>
             <td><span class="archive-tag">Native Android</span></td>
-            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon" aria-hidden="true">↗</span></td>
           </tr>
-          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=zad.arabiait.com.zad', '_blank')">
+          <tr class="archive-row" data-href="https://play.google.com/store/apps/details?id=zad.arabiait.com.zad">
             <td class="archive-name">
-              <span>Zad (شرح زاد المستقنع)</span>
+              <a href="https://play.google.com/store/apps/details?id=zad.arabiait.com.zad" target="_blank" rel="noopener">Zad (شرح زاد المستقنع)</a>
             </td>
             <td class="archive-desc">Sheikh Ibn Uthaymeen’s comprehensive Fiqh commentary &amp; lectures</td>
             <td><span class="archive-tag">Native Android</span></td>
-            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon" aria-hidden="true">↗</span></td>
           </tr>
-          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.arabiait.sunna', '_blank')">
+          <tr class="archive-row" data-href="https://play.google.com/store/apps/details?id=com.arabiait.sunna">
             <td class="archive-name">
-              <span>جامع الكتب التسعة</span>
+              <a href="https://play.google.com/store/apps/details?id=com.arabiait.sunna" target="_blank" rel="noopener">جامع الكتب التسعة</a>
             </td>
             <td class="archive-desc">Complete nine canonical books of Hadith with full narrators database</td>
             <td><span class="archive-tag">Native Android</span></td>
-            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon" aria-hidden="true">↗</span></td>
           </tr>
-          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.arabiait.baynat', '_blank')">
+          <tr class="archive-row" data-href="https://play.google.com/store/apps/details?id=com.arabiait.baynat">
             <td class="archive-name">
-              <span>Bayinat (بينات)</span>
+              <a href="https://play.google.com/store/apps/details?id=com.arabiait.baynat" target="_blank" rel="noopener">Bayinat (بينات)</a>
             </td>
             <td class="archive-desc">Scholarly multimedia Islamic content &amp; reflection platform</td>
             <td><span class="archive-tag">Native Android</span></td>
-            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon" aria-hidden="true">↗</span></td>
           </tr>
-          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.edhp', '_blank')">
+          <tr class="archive-row" data-href="https://play.google.com/store/apps/details?id=com.edhp">
             <td class="archive-name">
-              <span>Edhp</span>
+              <a href="https://play.google.com/store/apps/details?id=com.edhp" target="_blank" rel="noopener">Edhp</a>
             </td>
             <td class="archive-desc">Cross-platform production app built with clean architecture and BLoC</td>
             <td><span class="archive-tag">Flutter &amp; Dart</span></td>
-            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon" aria-hidden="true">↗</span></td>
           </tr>
-          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.arabiait.azkar', '_blank')">
+          <tr class="archive-row" data-href="https://play.google.com/store/apps/details?id=com.arabiait.azkar">
             <td class="archive-name">
-              <span>Azkar (الأذكار)</span>
+              <a href="https://play.google.com/store/apps/details?id=com.arabiait.azkar" target="_blank" rel="noopener">Azkar (الأذكار)</a>
             </td>
-            <td class="archive-desc">Daily remembrances with custom audio alarms &amp; localized timings</td>
+            <td class="archive-desc">Daily remembrances with custom audio alarms &amp; localized timings · <a href="https://itunes.apple.com/eg/app/id1041788729" target="_blank" rel="noopener">App Store</a></td>
             <td><span class="archive-tag">Android &amp; iOS</span></td>
-            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon" aria-hidden="true">↗</span></td>
           </tr>
-          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.EaseApps.prayertimesfree', '_blank')">
+          <tr class="archive-row" data-href="https://play.google.com/store/apps/details?id=com.EaseApps.prayertimesfree">
             <td class="archive-name">
-              <span>Prayer Times Free</span>
+              <a href="https://play.google.com/store/apps/details?id=com.EaseApps.prayertimesfree" target="_blank" rel="noopener">Prayer Times Free</a>
             </td>
             <td class="archive-desc">High precision calculation methods with custom compass Qibla compass</td>
             <td><span class="archive-tag">Native Android</span></td>
-            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon" aria-hidden="true">↗</span></td>
           </tr>
-          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.arabia_it.skina', '_blank')">
+          <tr class="archive-row" data-href="https://play.google.com/store/apps/details?id=com.arabia_it.skina">
             <td class="archive-name">
-              <span>سكينة (Sakina)</span>
+              <a href="https://play.google.com/store/apps/details?id=com.arabia_it.skina" target="_blank" rel="noopener">سكينة (Sakina)</a>
             </td>
             <td class="archive-desc">Atmospheric audio &amp; devotional reflection suite</td>
             <td><span class="archive-tag">Native Android</span></td>
-            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon" aria-hidden="true">↗</span></td>
           </tr>
-          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.arabiait.konasha', '_blank')">
+          <tr class="archive-row" data-href="https://play.google.com/store/apps/details?id=com.arabiait.konasha">
             <td class="archive-name">
-              <span>كناشة (Konasha)</span>
+              <a href="https://play.google.com/store/apps/details?id=com.arabiait.konasha" target="_blank" rel="noopener">كناشة (Konasha)</a>
             </td>
             <td class="archive-desc">Scholarly note-taking and citation notebook tailored for researchers</td>
             <td><span class="archive-tag">Native Android</span></td>
-            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon" aria-hidden="true">↗</span></td>
           </tr>
-          <tr class="archive-row" onclick="window.open('https://play.google.com/store/apps/details?id=com.mh.quranrules', '_blank')">
+          <tr class="archive-row" data-href="https://play.google.com/store/apps/details?id=com.mh.quranrules">
             <td class="archive-name">
-              <span>Quran Rules (أحكام القرآن)</span>
+              <a href="https://play.google.com/store/apps/details?id=com.mh.quranrules" target="_blank" rel="noopener">Quran Rules (أحكام القرآن)</a>
             </td>
             <td class="archive-desc">Interactive Tajweed and Quran recitation rule mentor</td>
             <td><span class="archive-tag">Native Android</span></td>
-            <td style="text-align: right;"><span class="archive-link-icon">↗</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon" aria-hidden="true">↗</span></td>
+          </tr>
+          <tr class="archive-row" data-href="https://play.google.com/store/apps/details?id=com.hadith.app.hadith">
+            <td class="archive-name">
+              <a href="https://play.google.com/store/apps/details?id=com.hadith.app.hadith" target="_blank" rel="noopener">Hafiz al-Sunnah (حافظ السنة)</a>
+            </td>
+            <td class="archive-desc">Hadith reading, memorization and audio app with ~29,660 hadiths, isnad display and diacritics-insensitive search · <a href="https://mhhosni87.github.io/hadith/" target="_blank" rel="noopener">Website</a></td>
+            <td><span class="archive-tag">Android</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon" aria-hidden="true">↗</span></td>
+          </tr>
+          <tr class="archive-row" data-href="https://mhhosni87.github.io/hadith/radio.html">
+            <td class="archive-name">
+              <a href="https://mhhosni87.github.io/hadith/radio.html" target="_blank" rel="noopener">إذاعة القرآن والسنة (Quran &amp; Sunnah Radio)</a><span class="archive-soon">COMING SOON</span>
+            </td>
+            <td class="archive-desc">Live Quran radio stations, well-known reciters and Sunnah programs (unofficial, independent app)</td>
+            <td><span class="archive-tag">Android</span></td>
+            <td style="text-align: right;"><span class="archive-link-icon" aria-hidden="true">↗</span></td>
           </tr>
           <tr class="archive-row">
             <td class="archive-name">
@@ -2017,6 +2125,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-content">
@@ -2045,14 +2155,55 @@
       }
     });
 
-    // Theme toggle
+    // Theme toggle (remembers the choice)
     const themeBtn = document.getElementById('theme-btn');
     themeBtn.addEventListener('click', () => {
       const html = document.documentElement;
-      const current = html.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       html.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
     });
+
+    // Mobile menu
+    const navToggle = document.getElementById('nav-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    function setMenu(open) {
+      mobileNav.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+    }
+    navToggle.addEventListener('click', () => setMenu(!mobileNav.classList.contains('open')));
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+    // Archive rows: whole row is clickable, inner links still work
+    document.querySelectorAll('.archive-row[data-href]').forEach(row => {
+      row.addEventListener('click', e => {
+        if (e.target.closest('a')) return;
+        window.open(row.dataset.href, '_blank', 'noopener');
+      });
+    });
+
+    // Active section highlight
+    const navLinks = document.querySelectorAll('.nav a[href^="#"]');
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['work', 'projects', 'skills', 'about', 'contact'].forEach(id => {
+      const el = document.getElementById(id); if (el) spy.observe(el);
+    });
+
+    // Reveal on scroll
+    document.documentElement.classList.add('js');
+    const revealTargets = document.querySelectorAll('.case-card, .skill-card, .service-card, .metric-card, .timeline-node, .archive-table');
+    revealTargets.forEach(el => el.classList.add('reveal'));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    revealTargets.forEach(el => io.observe(el));
 
     // Form submit handler
     const form = document.getElementById('contact-form');
